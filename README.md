@@ -2,7 +2,8 @@
 
 [![Java 21+](https://img.shields.io/badge/Java-21%2B-blue)](https://openjdk.org/) [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-green)](LICENSE)
 
-The parent POM for the Paramichha libraries. It pins Java 21, shared plugin and dependency versions, and the Maven Central release configuration, so each library's POM stays short.
+This Maven parent POM sets Java 21, shared plugin and dependency versions,
+quality checks and publishing profiles for the Param ichha Java libraries.
 
 ## Projects
 
@@ -12,7 +13,7 @@ The parent POM for the Paramichha libraries. It pins Java 21, shared plugin and 
 | `datafactory` | Generate valid and invalid test data from Jakarta-annotated classes | [smmakvana/paramichha-datafactory](https://github.com/smmakvana/paramichha-datafactory) |
 | `datafactory-catalog` | Jakarta-annotated test fixtures (records, Lombok, all-args, JavaBeans) | [smmakvana/datafactory-catalog](https://github.com/smmakvana/datafactory-catalog) |
 | `testkit` | Generate JUnit 5 tests from Jakarta Bean Validation annotations | [smmakvana/paramichha-testkit](https://github.com/smmakvana/paramichha-testkit) |
-| `paramichha-bom` | One version for all the libraries above: import it, then add them without versions | [smmakvana/paramichha-bom](https://github.com/smmakvana/paramichha-bom) |
+| `paramichha-bom` | Manages versions of utils, DataFactory, the fixture catalog and TestKit | [smmakvana/paramichha-bom](https://github.com/smmakvana/paramichha-bom) |
 
 All use `groupId` `com.paramichha`.
 
