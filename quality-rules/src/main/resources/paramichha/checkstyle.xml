@@ -21,7 +21,16 @@
         <property name="ignorePattern" value="^import |^package "/>
     </module>
 
-    <module name="JavadocPackage"/>
+    <!-- A package-info.java per package. An application can set quality.javadoc.package to ignore. -->
+    <module name="JavadocPackage">
+        <property name="severity" value="${javadoc.package.severity}" default="warning"/>
+    </module>
+
+    <!-- Files that need no method descriptions: quality.javadoc.exempt (default: none). -->
+    <module name="SuppressionSingleFilter">
+        <property name="files" value="${javadoc.exempt}" default="^$"/>
+        <property name="checks" value="MissingJavadocMethod"/>
+    </module>
 
     <module name="TreeWalker">
 
