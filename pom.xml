@@ -326,6 +326,11 @@ javadoc.package.severity=${quality.javadoc.package}</propertyExpansion>
                         <consoleOutput>true</consoleOutput>
                         <failOnViolation>${quality.checkstyle.fail}</failOnViolation>
                         <violationSeverity>warning</violationSeverity>
+                        <!-- Only code people write. Code a build tool writes (MapStruct, under
+                             target/generated-sources) follows that tool's style, not ours. -->
+                        <sourceDirectories>
+                            <sourceDirectory>${project.build.sourceDirectory}</sourceDirectory>
+                        </sourceDirectories>
                     </configuration>
                 </plugin>
                 <plugin>
