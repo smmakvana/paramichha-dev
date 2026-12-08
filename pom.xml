@@ -55,6 +55,16 @@
         <!-- Default: Checkstyle, PMD and SpotBugs violations fail the build. A repository that still
              has findings overrides this with false (report only) and removes the override once clean. -->
         <quality.fail>true</quality.fail>
+        <!-- Checkstyle alone can be made to fail first: a repository that has cleared its Checkstyle
+             findings sets this to true while PMD and SpotBugs still only report. -->
+        <quality.checkstyle.fail>${quality.fail}</quality.checkstyle.fail>
+        <!-- Javadoc. A library's users read every public method's description, so by default every
+             public method needs one, and every package a package-info.java. An application whose only
+             readers are its own developers narrows it: quality.javadoc.exempt is a regular expression
+             of the files that need no method descriptions (e.g. all but its *Service and *Controller
+             interfaces), and quality.javadoc.package set to ignore drops package-info.java. -->
+        <quality.javadoc.exempt>^$</quality.javadoc.exempt>
+        <quality.javadoc.package>warning</quality.javadoc.package>
         <java.version>21</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
@@ -311,9 +321,16 @@
                     </executions>
                     <configuration>
                         <configLocation>paramichha/checkstyle.xml</configLocation>
+                        <propertyExpansion>javadoc.exempt=${quality.javadoc.exempt}
+javadoc.package.severity=${quality.javadoc.package}</propertyExpansion>
                         <consoleOutput>true</consoleOutput>
-                        <failOnViolation>${quality.fail}</failOnViolation>
+                        <failOnViolation>${quality.checkstyle.fail}</failOnViolation>
                         <violationSeverity>warning</violationSeverity>
+                        <!-- Only code people write. Code a build tool writes (MapStruct, under
+                             target/generated-sources) follows that tool's style, not ours. -->
+                        <sourceDirectories>
+                            <sourceDirectory>${project.build.sourceDirectory}</sourceDirectory>
+                        </sourceDirectories>
                     </configuration>
                 </plugin>
                 <plugin>
